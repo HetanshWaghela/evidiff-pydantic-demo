@@ -17,30 +17,30 @@ class Order(BaseModel):
 
 
 def serialize_user(user: User) -> dict:
-    """Serialize user using v1 .dict() method."""
-    return user.dict()
+    """Serialize user using v1 .model_dump() method."""
+    return user.model_dump()
 
 
 def serialize_user_json(user: User) -> str:
-    """Serialize user to JSON string using v1 .json() method."""
-    return user.json()
+    """Serialize user to JSON string using v1 .model_dump_json() method."""
+    return user.model_dump_json()
 
 
 def clone_user(user: User) -> User:
-    """Clone a user using v1 .copy() method."""
-    return user.copy(deep=True)
+    """Clone a user using v1 .model_copy() method."""
+    return user.model_copy(deep=True)
 
 
 def load_user(data: dict) -> User:
-    """Load a user from a dict using v1 parse_obj( classmethod."""
-    return User.parse_obj(data)
+    """Load a user from a dict using v1 model_validate( classmethod."""
+    return User.model_validate(data)
 
 
 def load_user_from_json(json_str: str) -> User:
-    """Load a user from JSON string using v1 parse_raw( classmethod."""
-    return User.parse_raw(json_str)
+    """Load a user from JSON string using v1 model_validate_json( classmethod."""
+    return User.model_validate_json(json_str)
 
 
 def get_order_dict(order: Order) -> dict:
-    """Get order as dict using v1 .dict() method."""
-    return order.dict()
+    """Get order as dict using v1 .model_dump() method."""
+    return order.model_dump()
